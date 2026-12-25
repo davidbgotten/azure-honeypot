@@ -70,7 +70,8 @@ class CountryLookup:
         if index < 0:
             return None
         _, end, country = self._ranges[index]
-        return country if address <= end else None
+        # ZZ is the database's code for unknown, for example private addresses
+        return country if address <= end and country != "ZZ" else None
 
 
 def parse_log(raw: str) -> tuple[dict[str, list[dict]], int]:

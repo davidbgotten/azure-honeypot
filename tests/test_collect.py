@@ -42,6 +42,7 @@ def test_country_lookup():
         [
             ["198.51.100.0", "198.51.100.255", "SE"],
             ["192.0.2.0", "192.0.2.127", "NO"],
+            ["203.0.113.0", "203.0.113.255", "ZZ"],
             ["2001:db8::", "2001:db8::ffff", "DK"],
         ]
     )
@@ -50,6 +51,7 @@ def test_country_lookup():
     assert lookup.country("192.0.2.128") is None  # between two ranges
     assert lookup.country("198.51.100.255") == "SE"
     assert lookup.country("1.1.1.1") is None  # before the first range
+    assert lookup.country("203.0.113.7") is None  # marked as unknown
     assert lookup.country("unknown") is None
 
 

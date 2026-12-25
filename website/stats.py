@@ -96,8 +96,6 @@ def top_values(attempts: list[dict], field: str, publishable: set[str]) -> list[
     - Count how many attempts each remaining value has.
     - Put the most tried first. Values with the same count are sorted alphabetically.
     - Return at most TOP rows.
-
-    Check it with: pytest tests/exercise_top_values.py
     """
     counts = Counter()
     for attempt in attempts:

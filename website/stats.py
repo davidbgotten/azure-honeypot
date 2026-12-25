@@ -99,5 +99,15 @@ def top_values(attempts: list[dict], field: str, publishable: set[str]) -> list[
 
     Check it with: pytest tests/exercise_top_values.py
     """
-    # TODO(David): replace this line. None makes the page say that the list is not ready.
-    return None
+    counts = Counter()
+    for attempt in attempts:
+        value = attempt[field]
+        if value in publishable:
+            counts[value] += 1
+
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+
+    rows = []
+    for value, count in ranked[:TOP]:
+        rows.append(Row(value, count))
+    return rows

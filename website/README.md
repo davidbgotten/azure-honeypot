@@ -27,7 +27,7 @@ if:
 
 - at least 3 different addresses tried it **on the same day**, so that it comes from a shared list and
   not from one person. Addresses are numbered per day, so the same number on two days says nothing.
-- it does not contain an email address or an IP address. Attackers sometimes try the address of the
+- it does not contain an email address or an IP address. Attackers may try the address of the
   server itself, which should not be published either.
 
 These rules are not perfect. A real name that many attackers try would be listed, so look through the

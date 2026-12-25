@@ -3,8 +3,9 @@
 A fake SSH server that records login attempts and never lets anyone in. It runs
 in an isolated Azure environment. A public page with aggregated statistics is planned.
 
-**Status:** the honeypot runs in Azure, and the attempts are stored outside the server. The public page
-comes next. The [project log](docs/project-log.md) describes the steps, decisions and problems so far.
+**Status:** the honeypot runs in Azure, and the attempts are stored outside the server. The
+statistics page is built, but not published yet. The [project log](docs/project-log.md) describes the
+steps, decisions and problems so far.
 
 ## Run it locally
 

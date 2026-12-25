@@ -19,7 +19,7 @@ MIN_SOURCES = 3
 TOP = 10
 MAX_DAYS = 31
 
-# Never published, however common they are. Attackers also try the address of the server itself.
+# Never published, however common they are. Attackers may try the address of the server itself.
 EMAIL = re.compile(r"\S@\S+\.\w")
 IP_ADDRESS = re.compile(r"\d{1,3}([._-]\d{1,3}){3}")
 
@@ -87,7 +87,7 @@ def publishable_values(attempts: list[dict], field: str) -> set[str]:
     }
 
 
-def top_values(attempts: list[dict], field: str, publishable: set[str]) -> list[Row] | None:
+def top_values(attempts: list[dict], field: str, publishable: set[str]) -> list[Row]:
     """The most tried values of a field, for the lists of user names and passwords.
 
     field is "username" or "password", so attempt[field] is the value that was typed.

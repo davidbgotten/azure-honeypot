@@ -1,1 +1,41 @@
 # azure-honeypot
+
+A fake SSH server that records login attempts and never lets anyone in. It will run
+in an isolated Azure environment, with a public page showing aggregated statistics.
+
+**Status:** the honeypot runs locally. Nothing is deployed yet.
+
+## Run it locally
+
+Requires Docker.
+
+```
+docker compose up --build --detach
+ssh -p 2222 root@localhost
+```
+
+Type any password; it is always rejected. See what was recorded:
+
+```
+docker compose exec honeypot sh -c "cat /data/logs/*.jsonl"
+```
+
+Stop it with `docker compose down`. Add `--volumes` to also delete the recorded data.
+
+## Run the tests
+
+```
+python -m venv .venv
+.venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest
+```
+
+## Safety
+
+- There is no shell, file transfer or port forwarding, so it cannot be used to reach others.
+- The container runs without root, privileges or a writable file system, except for `/data`.
+- Locally it only listens on `127.0.0.1`.
+- Logs contain IP addresses, which can be personal data. They are never committed.
+
+Known limitation: passwords with emoji or invalid UTF-8 are rejected but not recorded.

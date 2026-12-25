@@ -104,6 +104,16 @@ async def test_banner_looks_like_openssh(honeypot):
     await writer.wait_closed()
 
 
+async def test_idle_connection_is_closed_after_login_timeout(tmp_path):
+    config = Config(host="127.0.0.1", port=0, data_dir=tmp_path, login_timeout_seconds=1)
+    server = await start_server(config, AttemptLog(tmp_path / "logs", 1000))
+    reader, writer = await asyncio.open_connection("127.0.0.1", server.get_port())
+    await asyncio.wait_for(reader.read(), timeout=5)  # returns when the server hangs up
+    writer.close()
+    server.close()
+    await server.wait_closed()
+
+
 async def test_survives_garbage_input(honeypot, tmp_path):
     _, writer = await asyncio.open_connection("127.0.0.1", honeypot)
     writer.write(b"GET / HTTP/1.1\r\n\r\n" + bytes(range(256)))

@@ -9,7 +9,8 @@ terraform {
   }
 }
 
-# The subscription comes from the Azure CLI login, so no ID is stored in this public repository
+# Set explicitly, because the Azure CLI may default to another subscription, such as a school's
 provider "azurerm" {
   features {}
+  subscription_id = var.subscription_id
 }

@@ -5,12 +5,14 @@ mock_provider "azurerm" {
     defaults = {
       id           = "/subscriptions/00000000-0000-0000-0000-000000000000"
       display_name = "Test subscription"
+      quota_id     = "AzureForStudents_2018-01-01"
     }
   }
 }
 
 variables {
-  alert_email = "test@example.com"
+  subscription_id = "00000000-0000-0000-0000-000000000000"
+  alert_email     = "test@example.com"
 }
 
 run "default_budget" {
@@ -75,4 +77,27 @@ run "rejects_too_many_thresholds" {
   }
 
   expect_failures = [var.alert_thresholds]
+}
+
+run "rejects_malformed_subscription_id" {
+  command = plan
+
+  variables {
+    subscription_id = "not-an-id"
+  }
+
+  expect_failures = [var.subscription_id]
+}
+
+run "rejects_other_kinds_of_subscription" {
+  command = plan
+
+  override_data {
+    target = data.azurerm_subscription.current
+    values = {
+      quota_id = "EnterpriseAgreement_2014-09-01"
+    }
+  }
+
+  expect_failures = [azurerm_consumption_budget_subscription.monthly]
 }

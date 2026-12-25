@@ -27,5 +27,11 @@ resource "azurerm_consumption_budget_subscription" "monthly" {
   lifecycle {
     # Without this, the budget would be replaced every time the month changes
     ignore_changes = [time_period]
+
+    # The quota ID tells which offer a subscription belongs to
+    precondition {
+      condition     = startswith(data.azurerm_subscription.current.quota_id, "AzureForStudents_")
+      error_message = "This is not an Azure for Students subscription. Check subscription_id in terraform.tfvars."
+    }
   }
 }

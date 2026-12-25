@@ -19,12 +19,13 @@ Requires [Terraform](https://developer.hashicorp.com/terraform/install) and the
 
 ```
 az login
-az account show --query name
+az account list --output table
 Copy-Item terraform.tfvars.example terraform.tfvars
 ```
 
-Put your own address in `terraform.tfvars`. If the wrong subscription is active, switch with
-`az account set --subscription "<name>"`.
+Put your email address and the ID of your Azure for Students subscription in `terraform.tfvars`.
+The list may also show a subscription owned by your school. Do not use that one: `terraform plan`
+stops with an error if the subscription is not Azure for Students.
 
 ```
 terraform init
@@ -51,6 +52,6 @@ This deletes the budget and nothing else. Without Terraform, delete it in the Az
 
 ## Private files
 
-`terraform.tfvars` and `terraform.tfstate` contain your email address, and the state also contains
-the subscription ID. Both are ignored by Git. Keep the state file: Terraform needs it to know what
-it has created. Do not post plan output publicly, since it shows the same details.
+`terraform.tfvars` and `terraform.tfstate` contain your email address and subscription ID. Both are
+ignored by Git. Keep the state file: Terraform needs it to know what it has created. Do not post plan
+output publicly, since it shows the same details.

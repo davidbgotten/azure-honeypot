@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src '$script_digest'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>SSH honeypot log</title>
+<meta name="description" content="Login attempts against a fake SSH server in Azure: when they come, from where, and what they try.">
+<style>
+$style</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><defs><path id="keyhole" d="M-4.6 11.5 -2.4 0.6A6.2 6.2 0 1 1 2.4 0.6L4.6 11.5Z"/></defs></svg>
+<main>
+<header>
+$demo
+<h1>$headline.<br>None got in.</h1>
+<p>This is the log of a fake SSH server. It has no users and no files, and it turns down every password. Whoever knocks is a stranger, usually a program trying its luck.</p>
+</header>
+
+<section>
+<div class="wide">
+<table class="hours">
+<caption><span id="tip" aria-live="off">Each keyhole is one hour. The bigger it is, the more attempts.</span></caption>
+<thead><tr><th scope="col">Day</th><th scope="col" class="clock"><span>00</span><span>06</span><span>12</span><span>18</span></th><th scope="col">Attempts</th></tr></thead>
+<tbody>
+$hour_rows
+</tbody>
+</table>
+</div>
+<p class="note">$period Times are in UTC. The busiest hour is red. The last day may be incomplete.</p>
+</section>
+
+<section>
+<h2>What they type</h2>
+<div class="pair">
+<div><h3>User names</h3>
+$usernames
+</div>
+<div><h3>Passwords</h3>
+$passwords
+</div>
+</div>
+<p class="note">Counted in attempts. A name or password is only listed when at least $min_sources different addresses tried it on the same day. Email addresses and IP addresses are never listed.</p>
+</section>
+
+<section>
+<h2>$country_heading</h2>
+$countries
+<p class="note">This is where the address is registered, which is not always where the attacker is. <a href="https://db-ip.com">IP Geolocation by DB-IP</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</section>
+
+<section>
+<h2>What happens to an attempt</h2>
+<p>A small Python server in Azure answers the call, writes down the user name and password, and says no. It runs alone in its own network and cannot open connections to anyone else. Later, a script fetches the log and swaps each IP address for a country before saving it outside the server. This page is built from those files and contains only totals.</p>
+<p>Made by David Gotten. <a href="https://github.com/davidbgotten/azure-honeypot">Read the code and the project log</a>.</p>
+</section>
+</main>
+<script>$script</script>
+</body>
+</html>

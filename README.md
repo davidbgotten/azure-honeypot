@@ -41,6 +41,17 @@ server is deleted:
 2. [Honeypot server and network](terraform/server/README.md)
 3. [Storage for collected attempts](terraform/storage/README.md), and how to fetch them
 
+## Statistics page
+
+One HTML file with totals, built from the collected attempts. See it with made-up data, no installation
+needed:
+
+```
+python website/build.py --demo
+```
+
+More in [website/README.md](website/README.md). It is not published yet.
+
 ## Safety
 
 - There is no shell, file transfer or port forwarding, so it cannot be used to reach others.

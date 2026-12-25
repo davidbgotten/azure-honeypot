@@ -1,0 +1,86 @@
+#cloud-config
+# First-boot setup, run as root by cloud-init. Terraform fills in the $${...} values.
+
+package_update: true
+package_upgrade: true
+packages: [docker.io, docker-buildx, docker-compose-v2, git]
+
+write_files:
+  # The real SSH server moves away from port 22, which the honeypot takes over
+  - path: /etc/ssh/sshd_config.d/10-admin.conf
+    content: |
+      Port ${admin_port}
+      PermitRootLogin no
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+
+  # Added on top of compose.yaml, which only listens on 127.0.0.1
+  - path: /etc/honeypot/compose.server.yaml
+    content: |
+      services:
+        honeypot:
+          # Docker would otherwise look up names on behalf of the container, past the firewall below
+          dns: 127.0.0.1
+          ports: !override
+            - "${honeypot_port}:2222"
+          logging:
+            driver: json-file
+            options:
+              max-size: 10m
+              max-file: "3"
+      networks:
+        default:
+          driver_opts:
+            com.docker.network.bridge.name: br-honeypot
+
+  # A second barrier behind the Azure firewall: the container can answer connections, but not start
+  # any, neither to the internet nor to the server itself. Docker keeps rules in DOCKER-USER.
+  - path: /etc/systemd/system/honeypot-firewall.service
+    content: |
+      [Unit]
+      Description=Block connections started by the honeypot container
+      Before=docker.service
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=-/usr/sbin/iptables -N DOCKER-USER
+      ExecStart=/usr/sbin/iptables -I DOCKER-USER -i br-honeypot -m conntrack --ctstate NEW -j DROP
+      ExecStart=/usr/sbin/iptables -I INPUT -i br-honeypot -m conntrack --ctstate NEW -j DROP
+
+      [Install]
+      RequiredBy=docker.service
+
+  # Attempts contain IP addresses, which can be personal data
+  - path: /etc/cron.daily/honeypot-delete-old-logs
+    permissions: "0755"
+    content: |
+      #!/bin/sh
+      find /var/lib/docker/volumes/honeypot_honeypot-data/_data/logs -name 'attempts-*.jsonl' -mtime +30 -delete
+
+  - path: /usr/local/sbin/honeypot-setup
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      # Stops at the first error, so that "cloud-init status" shows if something went wrong
+      set -euo pipefail
+
+      systemctl daemon-reload
+      systemctl restart ssh.socket
+
+      systemctl enable --now honeypot-firewall.service
+
+      git clone https://github.com/davidbgotten/azure-honeypot.git /opt/honeypot
+      git -C /opt/honeypot checkout --detach ${app_commit}
+
+      docker compose --project-name honeypot \
+        -f /opt/honeypot/compose.yaml -f /etc/honeypot/compose.server.yaml \
+        up --build --detach --wait
+
+runcmd:
+  - /usr/local/sbin/honeypot-setup
+
+# Restart at the very end if the updates need it, for example a new kernel
+power_state:
+  mode: reboot
+  condition: test -f /var/run/reboot-required

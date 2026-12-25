@@ -3,7 +3,7 @@
 A fake SSH server that records login attempts and never lets anyone in. It will run
 in an isolated Azure environment, with a public page showing aggregated statistics.
 
-**Status:** the honeypot runs locally. Nothing is deployed yet.
+**Status:** the honeypot runs locally. The Azure server is defined in code, but not deployed yet.
 
 ## Run it locally
 
@@ -33,9 +33,11 @@ pytest
 
 ## Azure
 
-The first Azure component is a [monthly budget with email alerts](terraform/budget/README.md),
-defined in Terraform. It is kept separate from the server so that it stays active when the
-server is deleted.
+Defined in Terraform, in two separate parts, so that the budget stays active when the server is
+deleted:
+
+1. [Monthly budget with email alerts](terraform/budget/README.md)
+2. [Honeypot server and network](terraform/server/README.md)
 
 ## Safety
 

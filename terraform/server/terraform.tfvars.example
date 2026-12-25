@@ -1,0 +1,7 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is ignored by Git.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+admin_ip        = "203.0.113.10"
+
+# Keep this false until the server is installed and checked. true opens port 22 to the internet.
+honeypot_open = false

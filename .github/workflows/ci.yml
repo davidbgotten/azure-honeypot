@@ -43,9 +43,13 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: [budget, server]
     defaults:
       run:
-        working-directory: terraform/budget
+        working-directory: terraform/${{ matrix.folder }}
     steps:
       - uses: actions/checkout@v6
         with:

@@ -38,3 +38,22 @@ jobs:
         run: bash tests/smoke_test.sh
       - if: failure()
         run: docker compose logs
+
+  # Checks the code only. This job has no Azure login, so it cannot change anything there.
+  terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: terraform/budget
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.17.3"
+      - run: terraform fmt -check -recursive -diff
+      - run: terraform init -input=false -lockfile=readonly
+      - run: terraform validate
+      - run: terraform test

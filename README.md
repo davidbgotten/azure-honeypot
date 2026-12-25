@@ -31,6 +31,12 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+## Azure
+
+The first Azure component is a [monthly budget with email alerts](terraform/budget/README.md),
+defined in Terraform. It is kept separate from the server so that it stays active when the
+server is deleted.
+
 ## Safety
 
 - There is no shell, file transfer or port forwarding, so it cannot be used to reach others.

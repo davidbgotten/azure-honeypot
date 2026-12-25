@@ -1,9 +1,10 @@
 # azure-honeypot
 
-A fake SSH server that records login attempts and never lets anyone in. It will run
-in an isolated Azure environment, with a public page showing aggregated statistics.
+A fake SSH server that records login attempts and never lets anyone in. It runs
+in an isolated Azure environment. A public page with aggregated statistics is planned.
 
-**Status:** the honeypot runs locally. The Azure server is defined in code, but not deployed yet.
+**Status:** the honeypot runs in Azure. Storage outside the server and the public page come next. The
+[project log](docs/project-log.md) describes the steps, decisions and problems so far.
 
 ## Run it locally
 

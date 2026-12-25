@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        folder: [budget, server]
+        folder: [budget, server, storage]
     defaults:
       run:
         working-directory: terraform/${{ matrix.folder }}

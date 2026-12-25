@@ -1,11 +1,4 @@
-"""Tests for top_values() in website/stats.py.
-
-pytest skips this file on its own, because the name does not start with test_. Run it with:
-
-    pytest tests/exercise_top_values.py
-
-When everything passes, rename it to test_top_values.py, so that GitHub Actions runs it too.
-"""
+"""Tests for top_values() in website/stats.py."""
 
 from stats import TOP, Row, top_values
 

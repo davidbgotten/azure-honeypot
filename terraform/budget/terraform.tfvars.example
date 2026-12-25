@@ -1,0 +1,4 @@
+# Copy this file to terraform.tfvars and fill in your own values.
+# terraform.tfvars is ignored by Git.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+alert_email     = "you@example.com"

@@ -10,6 +10,7 @@ data/
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.tfplan
 
 # Python
 __pycache__/

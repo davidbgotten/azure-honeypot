@@ -26,11 +26,11 @@ def read_attempts(directory: Path) -> list[dict]:
     return attempts
 
 
-def top_values(attempts: list[dict], field: str) -> list[stats.Row] | None:
+def top_values(attempts: list[dict], field: str) -> list[stats.Row]:
     publishable = stats.publishable_values(attempts, field)
     rows = stats.top_values(attempts, field, publishable)
     # Check the result too, so that a mistake in the list cannot publish personal data
-    if rows and not {row.label for row in rows} <= publishable:
+    if not {row.label for row in rows} <= publishable:
         raise ValueError(f"The list of {field}s contains values that must not be published")
     return rows
 

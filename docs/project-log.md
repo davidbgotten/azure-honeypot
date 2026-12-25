@@ -5,7 +5,8 @@ and is source material for the final README.
 
 **Who did what:** the code and most of the documentation are written together with Claude, an AI
 assistant. David made the decisions, tested the honeypot, ran Terraform, checked the server and
-approved each change.
+approved each change. He also wrote the function behind the lists of user names and passwords on the
+website, with guidance from Claude.
 
 | Step | Status |
 |---|---|
@@ -13,7 +14,7 @@ approved each change.
 | 2. Honeypot on a local computer | Done 25 December 2026 |
 | 3. Azure and Terraform | Done 25 December 2026 |
 | 4. Storage outside the server | Done 25 December 2026 |
-| 5. Website with statistics | Not started |
+| 5. Website with statistics | Built 25 December 2026, not published yet |
 | 6. Final README | Not started |
 
 ## 1. Architecture and cost
@@ -123,6 +124,27 @@ the code ZZ for unknown addresses, which its description did not mention. The we
 it as a country. The script now stores such addresses as unknown.
 
 **Learned:** test with the real data source, not only with examples made for the tests.
+
+## 5. Website with statistics
+
+**Goal:** show when the attacks come, from where, and what they try, without publishing personal data.
+
+**Result:** a Python script builds one HTML file with totals from the stored attempts
+([PR 7](https://github.com/davidbgotten/azure-honeypot/pull/7)). David wrote `top_values()`, which
+makes the lists of user names and passwords
+([PR 8](https://github.com/davidbgotten/azure-honeypot/pull/8)). It started as an exercise with seven
+failing tests. So far the page has mainly been checked with made-up attempts.
+
+| Decision | Why | Alternative |
+|---|---|---|
+| A finished file, built on David's computer | Nothing to run, pay for or attack. The page cannot reach the stored attempts. | A web app that reads from Azure Storage |
+| A user name or password needs three different addresses on the same day to be listed | It then comes from a list that attackers share, and is less likely to be about one person. | Showing every value. Someone's email address could end up on the page. |
+| Email addresses and IP addresses are never listed | Attackers may try the server's own address as a password. | Relying on the rule above alone |
+| Text from attackers is escaped, and only the page's own script may run | A password can be a piece of HTML. | Escaping alone, with no second barrier |
+| David's own test is left out | It is not an attack. | Counting everything |
+
+**Known limitation:** a real name that many attackers try would be listed, so the page must be looked
+through before it is published.
 
 ## Template for the next step
 

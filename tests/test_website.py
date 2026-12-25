@@ -121,9 +121,7 @@ def test_page_with_demo_data():
     assert "https://db-ip.com" in html
 
 
-@pytest.mark.parametrize("rows", [None, []])
-def test_page_works_without_attempts_or_finished_lists(monkeypatch, rows):
-    monkeypatch.setattr(stats, "top_values", lambda *_: rows)
+def test_page_works_without_attempts():
     html = page.render(build.summarize([]))
     assert "0 login attempts" in html
     assert "made up" not in html

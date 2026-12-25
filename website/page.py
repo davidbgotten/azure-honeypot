@@ -23,8 +23,8 @@ class Totals:
     attempts: int
     days: list[Day]
     countries: list[Row]
-    usernames: list[Row] | None
-    passwords: list[Row] | None
+    usernames: list[Row]
+    passwords: list[Row]
     demo: bool
 
 
@@ -73,9 +73,7 @@ def hour_rows(days: list[Day]) -> str:
     return "\n".join(lines)
 
 
-def ranking(rows: list[Row] | None, empty: str) -> str:
-    if rows is None:
-        return '<p class="empty">This list is not ready yet.</p>'
+def ranking(rows: list[Row], empty: str) -> str:
     if not rows:
         return f'<p class="empty">{empty}</p>'
     most = max(row.attempts for row in rows)

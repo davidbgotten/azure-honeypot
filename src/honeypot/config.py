@@ -13,7 +13,8 @@ class Config:
     data_dir: Path = Path("data")
     # What we claim to be. Clients see "SSH-2.0-" followed by this text.
     server_version: str = "OpenSSH_9.6p1"
-    login_timeout_seconds: int = 30
+    # Same as OpenSSH's default. With 30 seconds, people typing by hand were cut off.
+    login_timeout_seconds: int = 120
     max_attempts_per_connection: int = 6
     max_pending_connections: int = 100
     max_pending_per_ip: int = 10

@@ -150,7 +150,8 @@ Shutting down from inside the server does not stop the cost of the server.
 terraform destroy
 ```
 
-This deletes the server, **including all recorded attempts**, and the network. The budget stays.
+This deletes the server, **including all recorded attempts**, and the network. The budget and the
+[storage](../storage/README.md) stay. Run `python tools/collect.py` first to keep the attempts.
 Without Terraform, delete the resource group `honeypot-rg` in the Azure portal.
 
 A changed `cloud-init.yaml.tftpl` or `app_commit` also replaces the server and deletes the attempts.
@@ -163,7 +164,8 @@ The plan then says `must be replaced`.
 - **Cannot attack others:** the Azure firewall blocks new connections out while the honeypot is open.
   A firewall on the server also blocks connections from the container, in both modes.
 - **Admin access:** a separate port, open to one IP address, with an SSH key and no password.
-- **Personal data:** recorded IP addresses stay on the server and are deleted after about 30 days.
+- **Personal data:** recorded IP addresses are deleted from the server after about 30 days, and are
+  never [stored](../storage/README.md) anywhere else.
 
 Known limitation: Azure's own DNS and metadata addresses are not covered by ordinary firewall rules,
 so the server itself can always reach them. The container cannot.

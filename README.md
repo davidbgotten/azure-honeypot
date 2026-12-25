@@ -34,17 +34,19 @@ pytest
 
 ## Azure
 
-Defined in Terraform, in two separate parts, so that the budget stays active when the server is
-deleted:
+Defined in Terraform, in separate parts, so that the budget and the collected data stay when the
+server is deleted:
 
 1. [Monthly budget with email alerts](terraform/budget/README.md)
 2. [Honeypot server and network](terraform/server/README.md)
+3. [Storage for collected attempts](terraform/storage/README.md), and how to fetch them
 
 ## Safety
 
 - There is no shell, file transfer or port forwarding, so it cannot be used to reach others.
 - The container runs without root, privileges or a writable file system, except for `/data`.
 - Locally it only listens on `127.0.0.1`.
-- Logs contain IP addresses, which can be personal data. They are never committed.
+- Logs contain IP addresses, which can be personal data. They are never committed, and the addresses
+  are removed before anything is stored outside the server.
 
 Known limitation: passwords with emoji or invalid UTF-8 are rejected but not recorded.

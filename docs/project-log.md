@@ -12,7 +12,7 @@ approved each change.
 | 1. Architecture and cost | Done 24 December 2026 |
 | 2. Honeypot on a local computer | Done 25 December 2026 |
 | 3. Azure and Terraform | Done 25 December 2026 |
-| 4. Storage outside the server | In progress |
+| 4. Storage outside the server | Done 25 December 2026 |
 | 5. Website with statistics | Not started |
 | 6. Final README | Not started |
 
@@ -93,8 +93,36 @@ at 19:07 Norwegian time. The Terraform plan showed one change, the firewall, and
 His own test over the internet was rejected and recorded.
 
 **Changed from the plan:** storage was meant to come before opening. The honeypot was opened first, to
-start collecting data early. Until step 4 is finished, the attempts exist only on the server, so
-replacing or deleting it would lose them.
+start collecting data early. Until step 4 was finished, the attempts existed only on the server, so
+replacing or deleting it would have lost them.
+
+## 4. Storage outside the server
+
+**Goal:** keep the login attempts even if the server is deleted or the Azure credit runs out, without
+storing IP addresses.
+
+**Result:** a Python script on David's computer fetches the logs through the admin port, removes the IP
+addresses, saves one file per day and uploads the files to private Azure Storage
+([PR 5](https://github.com/davidbgotten/azure-honeypot/pull/5)). David created the storage with
+Terraform and ran the script on Windows. The first attempts are saved in both places. The server was
+not changed.
+
+| Decision | Why | Alternative |
+|---|---|---|
+| The computer fetches the logs | The server needs no Azure access and no new opening in the firewall, so someone who breaks into it cannot reach the storage. | The server uploads them itself. That is automatic, but gives an attacker more to misuse. |
+| IP addresses become a country and a daily number | The website needs countries and counts, not addresses. | Storing addresses for 30 days. That would allow following an attacker from day to day. |
+| Countries are looked up in a downloaded database | No address is sent to anyone. | An online lookup service |
+| Sign-in with a personal Azure account, access keys turned off | There is no key that can leak. | A storage access key |
+| Separate Terraform folder and resource group | The data stays when the server is deleted, and changes here cannot replace the server. | Adding the storage to the server's folder |
+
+**The price:** the script must be run by hand at least every other week, since the server deletes logs
+after about 30 days.
+
+**Problem: a country called ZZ.** The first test against the real country database showed that it uses
+the code ZZ for unknown addresses, which its description did not mention. The website would have shown
+it as a country. The script now stores such addresses as unknown.
+
+**Learned:** test with the real data source, not only with examples made for the tests.
 
 ## Template for the next step
 

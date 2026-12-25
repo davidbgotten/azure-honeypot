@@ -6,11 +6,10 @@ Sends an email when the subscription has used 50, 80 and 100 percent of the mont
 **A budget only sends alerts. It does not stop anything.** Cost data is delayed, so an email can
 arrive a day or more after the money was spent.
 
-**Azure for Students:** Microsoft's documentation is inconsistent. The
-[Education Hub](https://learn.microsoft.com/azure/education-hub/navigate-costs) recommends budgets,
-but the [Cost Management offer list](https://learn.microsoft.com/azure/cost-management-billing/costs/understand-cost-mgt-data)
-marks the offer as unsupported. If Azure rejects the budget, or no costs show up in Cost Management,
-follow the remaining credit in the Education Hub in the Azure portal instead.
+**Azure for Students:** Azure accepted this budget on a student subscription in December 2026, although
+the [Cost Management offer list](https://learn.microsoft.com/azure/cost-management-billing/costs/understand-cost-mgt-data)
+marks the offer as unsupported. No alert has been triggered yet, so also check the remaining credit in
+the [Education Hub](https://learn.microsoft.com/azure/education-hub/navigate-costs) now and then.
 
 ## Set up
 

@@ -1,7 +1,7 @@
 # Project log
 
 What was done, what was decided and why, and which problems came up. It is updated after each step
-and is source material for the final README.
+and is source material for the [README](../README.md).
 
 **Who did what:** the code and most of the documentation are written together with Claude, an AI
 assistant. David made the decisions, tested the honeypot, ran Terraform, checked the server and
@@ -14,8 +14,8 @@ website, with guidance from Claude.
 | 2. Honeypot on a local computer | Done 25 December 2026 |
 | 3. Azure and Terraform | Done 25 December 2026 |
 | 4. Storage outside the server | Done 25 December 2026 |
-| 5. Website with statistics | Built 25 December 2026, not published yet |
-| 6. Final README | Not started |
+| 5. Website with statistics | Published 27 December 2026 |
+| 6. Final README | Written 27 December 2026 |
 
 ## 1. Architecture and cost
 
@@ -133,7 +133,7 @@ it as a country. The script now stores such addresses as unknown.
 ([PR 7](https://github.com/davidbgotten/azure-honeypot/pull/7)). David wrote `top_values()`, which
 makes the lists of user names and passwords
 ([PR 8](https://github.com/davidbgotten/azure-honeypot/pull/8)). It started as an exercise with seven
-failing tests. So far the page has mainly been checked with made-up attempts.
+failing tests.
 
 | Decision | Why | Alternative |
 |---|---|---|
@@ -145,6 +145,30 @@ failing tests. So far the page has mainly been checked with made-up attempts.
 
 **Known limitation:** a real name that many attackers try would be listed, so the page must be looked
 through before it is published.
+
+### Publishing
+
+On 27 December 2026, David built the page with real data, looked through it, and published it at
+<https://davidbgotten.github.io/azure-honeypot/>. It showed 5,948 attempts. The 4 attempts regarded as
+David's own test are not included.
+
+`website/publish.py` builds the page, opens it, and asks before anything leaves the computer
+([PR 10](https://github.com/davidbgotten/azure-honeypot/pull/10)). It uploads only the finished page, to
+a separate branch.
+
+**Problem: the published page was not found.** GitHub Pages answered 404. On Windows, Python had added an
+invisible character to the end of the file name, so there was no file called exactly `index.html`
+([PR 11](https://github.com/davidbgotten/azure-honeypot/pull/11)).
+
+**Learned:** the tests passed because they only ran on Linux. They now also run on Windows, where the
+scripts are used.
+
+## 6. Final README
+
+**Goal:** let a reader understand the project, its results and its choices in a few minutes.
+
+**Result:** the [README](../README.md) now starts with the live page and the first numbers, followed by
+the design, the choices and what they cost. Setup details stay in the guide for each part.
 
 ## Template for the next step
 

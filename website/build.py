@@ -1,6 +1,7 @@
 """Builds the website from the collected attempts: python website/build.py
 
-The result is one file in the data folder, which Git ignores. Nothing is published.
+The result is one file in the data folder, which Git ignores. Nothing is published:
+that is done by publish.py.
 """
 
 import argparse
@@ -48,21 +49,28 @@ def summarize(attempts: list[dict], demo: bool = False) -> page.Totals:
     )
 
 
+def save_page(demo: bool = False) -> tuple[Path, page.Totals]:
+    totals = summarize(demo_attempts() if demo else read_attempts(ATTEMPTS_DIR), demo)
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    path = OUTPUT_DIR / ("demo.html" if demo else "index.html")
+    path.write_text(page.render(totals), encoding="utf-8", newline="\n")
+    print(f"{totals.attempts} attempts. Saved {path}")
+    return path, totals
+
+
+def open_page(path: Path) -> None:
+    webbrowser.open(path.as_uri())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the website with attack statistics.")
     parser.add_argument("--demo", action="store_true", help="use made-up attempts")
     parser.add_argument("--no-open", action="store_true", help="do not open the page in a browser")
     options = parser.parse_args()
 
-    attempts = demo_attempts() if options.demo else read_attempts(ATTEMPTS_DIR)
-    totals = summarize(attempts, options.demo)
-
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT_DIR / ("demo.html" if options.demo else "index.html")
-    path.write_text(page.render(totals), encoding="utf-8", newline="\n")
-    print(f"{totals.attempts} attempts. Saved {path}")
+    path, _ = save_page(options.demo)
     if not options.no_open:
-        webbrowser.open(path.as_uri())
+        open_page(path)
 
 
 if __name__ == "__main__":

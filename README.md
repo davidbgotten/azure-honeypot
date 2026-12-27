@@ -51,7 +51,7 @@ needed:
 python website/build.py --demo
 ```
 
-More in [website/README.md](website/README.md). It is not published yet.
+More in [website/README.md](website/README.md), also about how the page is published.
 
 ## Safety
 

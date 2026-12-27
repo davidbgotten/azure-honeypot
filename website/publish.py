@@ -17,12 +17,13 @@ def git(repo: Path, *arguments: str, text: str | None = None) -> str:
     """Run a git command and return what it printed. Its error messages go to the screen."""
     result = subprocess.run(  # noqa: S603
         ["git", "-C", str(repo), *arguments],  # noqa: S607
-        input=text,
+        # Bytes, not text: on Windows, Python would turn each line break in text into \r\n, and Git
+        # would read the \r as part of a file name
+        input=text.encode() if text is not None else None,
         stdout=subprocess.PIPE,
-        encoding="utf-8",
         check=True,
     )
-    return result.stdout.strip()
+    return result.stdout.decode().strip()
 
 
 def publish(repo: Path, page: Path) -> None:

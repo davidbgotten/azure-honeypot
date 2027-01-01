@@ -6,18 +6,21 @@ results are shown on a public page, without personal data.
 **[See the live statistics](https://davidbgotten.github.io/azure-honeypot/)** ·
 [Read the project log](docs/project-log.md)
 
-[![The top of the statistics page: 5,948 login attempts, none got in. A table with one keyhole per hour shows that most of them came on 26 December.](docs/images/statistics-page.png)](https://davidbgotten.github.io/azure-honeypot/)
+[![The top of the statistics page: 22,414 login attempts, none got in. A table with one keyhole per hour, from 25 to 31 December, shows that they came in waves.](docs/images/statistics-page.png)](https://davidbgotten.github.io/azure-honeypot/)
 
-## What the first two days showed
+## What the first six days showed
 
-The honeypot opened on the evening of 25 December 2026. By midday on 27 December, it had recorded 5,948
-attempts:
+The honeypot opened on the evening of 25 December 2026. By the afternoon of 31 December, it had recorded
+22,414 attempts:
 
-- **They came in a wave.** 5,350 of the attempts came on 26 December, most of them within eight hours.
-- **They guess the obvious.** `root` was the user name in 41% of the attempts. The most tried password
+- **They come in waves.** The 24 busiest of about 140 hours had 73% of the attempts. The busiest single
+  hour had 1,288.
+- **They guess the obvious.** `root` was the user name in 35% of the attempts. The most tried password
   was `123456`.
-- **Most came from one country.** 72% came from addresses registered in France. That is not
+- **Most came from one country.** 61% came from addresses registered in France. That is not
   necessarily where the attackers are.
+
+These numbers and the picture are from 31 December. The live page may be newer.
 
 ## How it works
 
